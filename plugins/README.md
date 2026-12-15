@@ -1,25 +1,22 @@
 # Skywave PHPNuxBill Extensions
 
-This directory keeps optional extensions separate from the PHPNuxBill core. These are not automatically installed or enabled.
+Optional third-party extensions are kept separate from the PHPNuxBill core.
 
 ## Data Usage — MikroTik PPPoE and Hotspot
 
-- Upstream project: https://github.com/mhmd3010/datausage
-- Upstream version: 1.1.3
-- License: MIT
+The complete upstream source for Data Usage v1.1.3 is stored in `plugins/dataUsage/`.
+
+- Upstream: https://github.com/mhmd3010/datausage
+- License: MIT (the upstream LICENSE file is included)
 - Declared PHP requirement: PHP 8.2+
-- Features: live router/session status, traffic monitoring, session history and usage reports.
+- Features: live PPPoE/Hotspot session and traffic monitoring, session history, daily usage reports and router tools.
 
-### Installation notes
+### Important compatibility and installation notes
 
-The upstream project is maintained in its own repository. Review its README and LICENSE before installation. Back up the billing application and database, then test the plugin on a staging copy before deploying it to production. Confirm the PHP version and RouterOS API connectivity first.
+This copy is a source archive only. It has not been installed, activated, PHP-linted or tested against Skywave's PHPNuxBill checkout, PHP runtime, database or MikroTik routers. The upstream manifest declares PHP 8.2 or newer. Check your server's PHP version before installation.
 
-The plugin has not yet been tested against this repository's PHPNuxBill version or Skywave's live router configuration, so it is listed here as an optional upstream dependency rather than bundled into the application.
-
-## Other free extensions
-
-Additional Marketplace extensions will be listed here only after their redistribution licenses, dependencies and compatibility have been checked.
+For a production install, back up the billing application and database, review the upstream README, and test on a staging copy first. The plugin's own README describes copying its plugin folder into `system/plugin/`; follow the current PHPNuxBill plugin loader's packaging/layout requirements when installing. Do not simply copy this archive folder into the live application without checking the path.
 
 ## Security
 
-Never commit MikroTik passwords, API credentials, webhook tokens, customer information, payment secrets or production configuration files to this repository.
+Never commit MikroTik passwords, API credentials, webhook tokens, customer data, payment secrets or production configuration to this repository.
